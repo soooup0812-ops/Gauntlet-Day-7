@@ -9,7 +9,7 @@ TEST_CASE("adding an item raises the count") {
 
 TEST_CASE("has() finds an added item and rejects a missing one") {
     Inventory inv;
-    REQUIRE(inv.add("sword"));
-    CHECK(inv.has("sword)"));
-    CHECK(inv.has("shield)"));
+    inv.add("sword");
+    CHECK(inv.has("sword"));
+    CHECK_FALSE(inv.has("shield"));
 }
