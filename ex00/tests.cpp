@@ -15,11 +15,10 @@ TEST_CASE("has() finds an added item and rejects a missing one") {
 }
 
 TEST_CASE("removing an item drops the count and has() stops finding it") {
-    Inventory inv;
+Inventory inv;
     inv.add("sword");
-    REQUIRE(inv.count() == 1);
-    CHECK(inv.has("sword"));
     inv.remove("sword");
+    REQUIRE(inv.count() == 0);
     CHECK_FALSE(inv.has("sword"));
 }
 
