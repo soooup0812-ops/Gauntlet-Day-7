@@ -23,7 +23,7 @@ TEST_CASE("removing an item drops the count and has() stops finding it") {
     CHECK_FALSE(inv.has("sword"));
 }
 
-TEST_CASE("removing an item drops the count and has() stops finding it") {
+TEST_CASE("removing a missing item is a no-op: count unchanged, other items untouched") {
     Inventory inv;
     inv.add("sword");
     inv.remove("shield");
