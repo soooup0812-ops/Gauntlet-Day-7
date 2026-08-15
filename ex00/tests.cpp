@@ -22,3 +22,11 @@ TEST_CASE("removing an item drops the count and has() stops finding it") {
     inv.remove("sword");
     CHECK_FALSE(inv.has("sword"));
 }
+
+TEST_CASE("removing an item drops the count and has() stops finding it") {
+    Inventory inv;
+    inv.add("sword");
+    inv.remove("shield");
+    REQUIRE(inv.count() == 1);
+    REQUIRE(inv.has("sword") == true);
+}
